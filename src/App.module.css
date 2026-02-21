@@ -1,0 +1,52 @@
+.appWrapper {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+}
+
+.app {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  overflow: hidden;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* ── MOBILE (≤ 700px) ── */
+@media (max-width: 700px) {
+  .app {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* On mobile the sidebar overlays absolutely */
+  .app :global([class*='Sidebar_sidebar']) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    z-index: 10;
+    transition: transform 0.25s ease;
+  }
+
+  /* When notes are open, slide sidebar off-screen */
+  .mobileNotesOpen :global([class*='Sidebar_sidebar']) {
+    transform: translateX(-100%);
+    pointer-events: none;
+  }
+
+  .main {
+    width: 100%;
+  }
+}
